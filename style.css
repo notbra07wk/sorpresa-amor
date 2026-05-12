@@ -1,0 +1,367 @@
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+body{
+
+    overflow-x:hidden;
+
+    background:
+    radial-gradient(circle at top,
+    #1a1a40,
+    #050510 70%);
+
+    color:white;
+
+    font-family:Arial,sans-serif;
+
+}
+
+/* ESTRELLAS */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    top:0;
+    left:0;
+
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+
+    background-size:50px 50px;
+
+    opacity:0.12;
+
+    animation:starsMove 20s linear infinite;
+
+    z-index:-1;
+
+}
+
+@keyframes starsMove{
+
+    from{
+
+        transform:translateY(0);
+
+    }
+
+    to{
+
+        transform:translateY(-50px);
+
+    }
+
+}
+
+/* SECCIONES */
+
+.intro,
+.letter{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:40px;
+
+}
+
+/* TITULOS */
+
+h1,h2{
+
+    text-shadow:
+    0 0 10px rgba(255,255,255,0.5),
+    0 0 20px rgba(255,0,120,0.5);
+
+}
+
+h1{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+
+h2{
+
+    font-size:3rem;
+
+    margin-bottom:30px;
+
+}
+
+/* TEXTO */
+
+#typing{
+
+    max-width:1000px;
+
+    padding:30px;
+
+    font-size:1.3rem;
+
+    line-height:2.2;
+
+    letter-spacing:1px;
+
+    white-space:pre-line;
+
+    background:
+    rgba(255,255,255,0.03);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
+    backdrop-filter:blur(5px);
+
+    box-shadow:
+    0 0 20px rgba(255,0,120,0.08);
+
+}
+
+/* BOTON */
+
+button{
+
+    margin-top:30px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:40px;
+
+    background:#ff4f81;
+
+    color:white;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+button:hover{
+
+    transform:scale(1.05);
+
+}
+
+/* ESCONDER */
+
+.hidden{
+
+    display:none;
+
+}
+
+/* GALERIA */
+
+.gallery{
+
+    margin-top:60px;
+
+    display:flex;
+
+    gap:30px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+}
+
+/* FOTOS */
+
+.photo{
+
+    width:260px;
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 25px rgba(255,0,120,0.25);
+
+    opacity:0;
+
+    transform:
+    translateY(40px)
+    scale(0.9);
+
+}
+
+/* FOTO 1 */
+
+.photo1{
+
+    animation:
+    showPhoto 2s ease forwards;
+
+    animation-delay:4s;
+
+}
+
+/* FOTO 2 */
+
+.photo2{
+
+    animation:
+    showPhoto 2s ease forwards;
+
+    animation-delay:7s;
+
+}
+
+/* ANIMACION FOTO */
+
+@keyframes showPhoto{
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0)
+        scale(1);
+
+    }
+
+}
+
+/* MENSAJE FINAL */
+
+.final-message{
+
+    margin-top:120px;
+
+    opacity:0;
+
+    animation:
+    finalFade 4s ease forwards;
+
+    animation-delay:12s;
+
+}
+
+.final-message h1{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+
+.final-message p{
+
+    font-size:1.5rem;
+
+    opacity:0.8;
+
+}
+
+/* ANIMACION FINAL */
+
+@keyframes finalFade{
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+/* CORAZONES */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    animation:
+    subir linear forwards;
+
+    pointer-events:none;
+
+}
+
+@keyframes subir{
+
+    from{
+
+        transform:
+        translateY(0);
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:
+        translateY(-120vh);
+
+        opacity:0;
+
+    }
+
+}
+
+/* AUDIO */
+
+audio{
+
+    position:fixed;
+
+    bottom:20px;
+
+    left:20px;
+
+    opacity:0.7;
+
+}
+
+.frase{
+    color: fuchsia;
+    font-size: 22px;
+    text-align: center;
+    margin: 28px 0;
+    font-style: italic;
